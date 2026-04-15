@@ -1,6 +1,6 @@
-#  Sistema de Biblioteca — Guía Docker
+#  Sistema de Biblioteca — Docker
 
-## Estructura del proyecto
+## Estructura del proyecto de Sistema de Biblioteca
 
 ```
 biblioteca/
@@ -17,19 +17,17 @@ biblioteca/
 │       ├── ControladorPrestamo.java
 │       └── main/
 │           └── Main.java
-└── data/           ← guardan los JSON 
+└── data/           ←----------------- guarda los JSON 
 ```
 
 ---
 
-## Pasos para ejecutar
-
-### 1. Construir la imagen Docker
+### 1. Construir la imagen Docker:
 
 docker build -t biblioteca-app .
 
 
-### 2. Ejecutar el contenedor con persistencia de datos
+### 2. Ejecutar el contenedor con persistencia de datos:
 
 docker run -it --rm \
   -v biblioteca-data:/app/data \
@@ -40,7 +38,7 @@ docker run -it --rm \
 
 ### 3. Detener y volver a ejecutar 
 
-# Volver a ejecutar — los libros, clientes y préstamos siguen ahí
+# Volver a ejecutar — los libros, clientes y préstamos 
 docker run -it --rm \
   -v biblioteca-data:/app/data \
   biblioteca-app
